@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angular Leaflet - Default Values Test</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .info-box {
+      background: #e8f5e9;
+      border-left: 4px solid #27ae60;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+
+    .info-box h2 {
+      color: #2c3e50;
+      margin-top: 0;
+    }
+
+    .info-box ul {
+      margin: 10px 0;
+      padding-left: 25px;
+    }
+
+    .info-box li {
+      margin: 8px 0;
+      color: #555;
+    }
+
+    #map {
+      width: 100%;
+      height: 600px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .values {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+
+    .values code {
+      background: #e9ecef;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🗺️ Angular Leaflet - Default Values Test</h1>
+    
+    <div class="info-box">
+      <h2>✅ Default Values Test</h2>
+      <p>This map demonstrates the default values implemented in the component:</p>
+      <ul>
+        <li><strong>Center:</strong> Tatuí - SP, Brazil</li>
+        <li><strong>Coordinates:</strong> -23.347509, -47.847537</li>
+        <li><strong>Zoom:</strong> 18 (min: 13, max: 18)</li>
+        <li><strong>1 Marker:</strong> "Tatuí - SP"</li>
+        <li><strong>1 Polygon:</strong> Blue area with 4 points</li>
+        <li><strong>1 Polyline:</strong> Red line with 4 points</li>
+        <li><strong>1 Circle:</strong> Radius of ~80.68m</li>
+        <li><strong>1 Rectangle:</strong> Green area</li>
+      </ul>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="values">
+      <h3>📊 Applied Default Values</h3>
+      <p><code>DEFAULT_MAP_OPTIONS.center</code>: { lat: -23.347509137997484, lng: -47.84753617004771 }</p>
+      <p><code>DEFAULT_MAP_OPTIONS.zoom</code>: 18</p>
+      <p><code>DEFAULT_MAP_OPTIONS.googleview</code>: true</p>
+      <p><code>DEFAULT_TITLE</code>: "Initial Map"</p>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Valores padrão do componente
+    const DEFAULT_MAP_OPTIONS = {
+      center: { lat: -23.347509137997484, lng: -47.84753617004771 },
+      zoom: 18,
+      minZoom: 13,
+      maxZoom: 18
+    };
+
+    const DEFAULT_MARKERS = [{
+      position: { lat: -23.347509137997484, lng: -47.84753617004771 },
+      title: 'Tatuí - SP'
+    }];
+
+    const DEFAULT_POLYGONS = [{
+      positions: [
+        { lat: -23.34606370264136, lng: -47.84818410873414 },
+        { lat: -23.34575341324051, lng: -47.84759938716888 },
+        { lat: -23.34615728184211, lng: -47.84729361534119 },
+        { lat: -23.34651189716213, lng: -47.84792125225068 }
+      ]
+    }];
+
+    const DEFAULT_POLYLINES = [{
+      positions: [
+        { lat: -23.348914298657980, lng: -47.850147485733040 },
+        { lat: -23.347850469110245, lng: -47.848109006881714 },
+        { lat: -23.349209805352476, lng: -47.847293615341194 },
+        { lat: -23.347781516900888, lng: -47.844675779342660 }
+      ]
+    }];
+
+    const DEFAULT_CIRCLES = [{
+      position: { lat: -23.346569922234977, lng: -47.84376382827759 },
+      radius: 80.68230575309364
+    }];
+
+    const DEFAULT_RECTANGLES = [{
+      bounds: {
+        minLat: -23.347683013682527,
+        minLng: -47.85067319869996,
+        maxLat: -23.346727528670904,
+        maxLng: -47.84879565238953
+      }
+    }];
+
+    // Inicializar mapa
+    const map = L.map('map').setView(
+      [DEFAULT_MAP_OPTIONS.center.lat, DEFAULT_MAP_OPTIONS.center.lng],
+      DEFAULT_MAP_OPTIONS.zoom
+    );
+
+    // Adicionar tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors',
+      maxZoom: DEFAULT_MAP_OPTIONS.maxZoom,
+      minZoom: DEFAULT_MAP_OPTIONS.minZoom
+    }).addTo(map);
+
+    // Adicionar marcadores
+    DEFAULT_MARKERS.forEach(marker => {
+      L.marker([marker.position.lat, marker.position.lng])
+        .bindPopup(`<b>${marker.title}</b>`)
+        .addTo(map);
+    });
+
+    // Adicionar polígonos
+    DEFAULT_POLYGONS.forEach(polygon => {
+      const positions = polygon.positions.map(p => [p.lat, p.lng]);
+      L.polygon(positions, {
+        color: '#3388ff',
+        fillColor: '#3388ff',
+        fillOpacity: 0.2
+      }).addTo(map);
+    });
+
+    // Adicionar polilinhas
+    DEFAULT_POLYLINES.forEach(polyline => {
+      const positions = polyline.positions.map(p => [p.lat, p.lng]);
+      L.polyline(positions, {
+        color: '#ff0000',
+        weight: 3
+      }).addTo(map);
+    });
+
+    // Adicionar círculos
+    DEFAULT_CIRCLES.forEach(circle => {
+      L.circle([circle.position.lat, circle.position.lng], {
+        radius: circle.radius,
+        color: '#00ff00',
+        fillColor: '#00ff00',
+        fillOpacity: 0.3
+      }).addTo(map);
+    });
+
+    // Adicionar retângulos
+    DEFAULT_RECTANGLES.forEach(rectangle => {
+      L.rectangle([
+        [rectangle.bounds.minLat, rectangle.bounds.minLng],
+        [rectangle.bounds.maxLat, rectangle.bounds.maxLng]
+      ], {
+        color: '#ffff00',
+        fillColor: '#ffff00',
+        fillOpacity: 0.2
+      }).addTo(map);
+    });
+
+    console.log('✅ Map initialized with default values');
+    console.log('📍 Center:', DEFAULT_MAP_OPTIONS.center);
+    console.log('🔍 Zoom:', DEFAULT_MAP_OPTIONS.zoom);
+  </script>
+</body>
+</html>

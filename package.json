@@ -1,0 +1,61 @@
+{
+  "name": "@gcampra/angular-leaflet",
+  "version": "1.0.0",
+  "description": "Angular component for Leaflet maps with support for markers, polygons, polylines, circles, and rectangles",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "lint": "eslint src/**/*.ts",
+    "test": "playwright test",
+    "demo": "cd src && python3 -m http.server 8080",
+    "demo:node": "npx http-server src -p 8080",
+    "test:open": "playwright test --ui",
+    "example:build": "webpack --config webpack.config.example.js",
+    "example:start": "cd example/dist && python3 -m http.server 8080"
+  },
+  "keywords": [
+    "angular",
+    "leaflet",
+    "map",
+    "gis",
+    "geolocation",
+    "markers",
+    "polygons",
+    "polylines",
+    "circles",
+    "rectangles"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@angular/animations": "^21.1.0",
+    "@angular/common": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/compiler": "^21.1.0",
+    "@angular/core": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/platform-browser": "^21.1.0",
+    "@angular/platform-browser-dynamic": "^21.1.0",
+    "@types/leaflet": "^1.9.21",
+    "leaflet": "^1.7.0 || ^1.8.0 || ^1.9.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "^0.16.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "21.1.0",
+    "@ngtools/webpack": "21.1.0",
+    "@playwright/test": "1.57.0",
+    "copy-webpack-plugin": "13.0.1",
+    "esbuild": "0.27.2",
+    "ts-loader": "9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "5.104.1",
+    "webpack-cli": "6.0.1"
+  },
+  "peerDependencies": {
+    "@angular/common": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/core": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "leaflet": "^1.7.0 || ^1.8.0 || ^1.9.0"
+  }
+}
